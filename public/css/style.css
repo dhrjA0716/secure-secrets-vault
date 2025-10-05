@@ -1,0 +1,14 @@
+body{
+    background-color: #e8ecef;
+
+}
+.centered{
+    padding-top: 200px;
+    text-align: center;
+}
+.secret-text{
+    font-size: 2rem;
+    color: #fff;
+    text-align: center;
+    background-color: black;
+}
