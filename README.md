@@ -60,6 +60,11 @@ Passwords are hashed using bcrypt before saving to the database.
 | dotenv             | Environment variable management   |
 
 
+ 
+
+🔗 Live App : (https://secure-secrets-vault.onrender.com/)
+
+
 Dheeraj Meghwal
 Full Stack Developer | Node.js & Express Enthusiast
 A project demonstrating secure authentication using Node.js, Express, and MongoDB.
