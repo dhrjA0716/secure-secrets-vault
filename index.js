@@ -1,9 +1,10 @@
 const express = require('express');
 const bodyParser = require('body-parser');
 const encrypt = require('mongoose-encryption');
-const mongoose = require('mongoose'); 
+const mongoose = require('mongoose');
 const cookieParser = require('cookie-parser');
 const bcrypt = require('bcrypt');
+require('dotenv').config();
 
 const ejs = require('ejs');
 
@@ -13,6 +14,10 @@ app.set('view engine', 'ejs');
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static('public'));
 app.use(cookieParser()); 
+
+mongoose.connect(process.env.MONGO_URI)
+  .then(() => console.log("✅ Connected to MongoDB"))
+  .catch(err => console.error("❌ MongoDB connection error:", err));
 
 const jwt = require('jsonwebtoken');
 
@@ -34,8 +39,7 @@ app.get('/logout', (req, res) => {
     res.redirect('/login');
 });
 
-const mongoose = require('mongoose');
-require('dotenv').config(); // load .env first
+
 
 const secret = process.env.SECRET; // use secret from .env 
 if (!secret) {
