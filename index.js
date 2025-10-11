@@ -15,8 +15,8 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.static('public'));
 app.use(cookieParser()); 
 
-mongoose.connect(process.env.MONGO_URI)
-  .then(() => console.log("✅ Connected to MongoDB"))
+mongoose.connect(process.env.MONGO_URI || "mongodb://127.0.0.1:27017/secrets")
+  .then(() => console.log("✅ MongoDB connected"))
   .catch(err => console.error("❌ MongoDB connection error:", err));
 
 const jwt = require('jsonwebtoken');
@@ -46,7 +46,6 @@ if (!secret) {
     throw new Error('SECRET is missing in .env!');
 }
 
-mongoose.connect('mongodb://localhost:27017/secrets');
 const trySchema = new mongoose.Schema({
     email: String,
     password: String
