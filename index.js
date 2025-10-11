@@ -62,7 +62,8 @@ app.get('/register', function (req, res) {
 // Login route
 app.post('/login', async function (req, res) {
   try {
-    const { email, password } = req.body;
+    const email = req.body.email.trim().toLowerCase();
+    const password = req.body.password;
     const foundUser = await item.findOne({ email: email });
 
     if (!foundUser) {
@@ -82,12 +83,12 @@ app.post('/login', async function (req, res) {
     res.status(500).send('Internal Server Error');
   }
 });
-
 // Register route
 app.post('/register', async function (req, res) {
   try {
-    const { email, password } = req.body;
-    
+    const email = req.body.email.trim().toLowerCase();
+    const password = req.body.password;
+
     // Password validation
     const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
     if (!passwordRegex.test(password)) {
