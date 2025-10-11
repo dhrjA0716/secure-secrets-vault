@@ -62,12 +62,21 @@ app.get('/register', function (req, res) {
 // Login route
 app.post('/login', async function (req, res) {
   try {
-    const email = req.body.email.trim().toLowerCase();
+    const email = req.body.email?.trim().toLowerCase();
     const password = req.body.password;
+
+    if (!email || !password) {
+      return res.status(400).send('Email and password are required');
+    }
+
     const foundUser = await item.findOne({ email: email });
 
     if (!foundUser) {
       return res.status(401).send('User not found');
+    }
+
+    if (!foundUser.password) {
+      return res.status(500).send('User has no password set');
     }
 
     // Compare password with bcrypt
@@ -83,6 +92,7 @@ app.post('/login', async function (req, res) {
     res.status(500).send('Internal Server Error');
   }
 });
+
 // Register route
 app.post('/register', async function (req, res) {
   try {
