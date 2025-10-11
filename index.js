@@ -14,14 +14,14 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.static('public'));
 app.use(cookieParser()); 
 
-// ✅ Connect only once
+//  Connect only once
 mongoose.connect(process.env.MONGO_URI || "mongodb://127.0.0.1:27017/secrets")
   .then(() => console.log("✅ MongoDB connected"))
   .catch(err => console.error("❌ MongoDB connection error:", err));
 
 const jwt = require('jsonwebtoken');
 
-// ✅ Authentication middleware (unchanged)
+//  Authentication middleware (unchanged)
 function authenticate(req, res, next) {
   const token = req.cookies.token;
   if (!token) return res.redirect('/login');
@@ -39,24 +39,24 @@ app.get('/logout', (req, res) => {
   res.redirect('/login');
 });
 
-// ✅ Encryption setup
+//  Encryption setup
 const secret = process.env.SECRET;
 if (!secret) {
   throw new Error('SECRET is missing in .env!');
 }
 
-// ✅ Schema
+//  Schema
 const trySchema = new mongoose.Schema({
   email: String,
   password: String
 });
 
-// ⚠️ Removed encryption on password field (it conflicts with bcrypt)
+//  Removed encryption on password field (it conflicts with bcrypt)
 trySchema.plugin(encrypt, { secret: secret });
 
 const item = mongoose.model('second', trySchema);
 
-// ✅ Routes
+//  Routes
 app.get('/', function (req, res) {
   res.render('home');
 });
@@ -69,7 +69,7 @@ app.get('/register', function (req, res) {
   res.render('register');
 });
 
-// ✅ Fixed: only one /login route
+//  Fixed: only one /login route
 app.post('/login', async function (req, res) {
   try {
     const { email, password } = req.body;
@@ -93,7 +93,7 @@ app.post('/login', async function (req, res) {
   }
 });
 
-// ✅ Fixed: only one /register route
+//  Fixed: only one /register route
 app.post('/register', async function (req, res) {
   try {
     const { email, password } = req.body;
@@ -110,7 +110,7 @@ app.post('/register', async function (req, res) {
     res.redirect('/login');
 
   } catch (err) {
-    console.error('❌ Error registering user:', err);
+    console.error('Error registering user:', err);
     res.status(500).send('Error registering user');
   }
 });
