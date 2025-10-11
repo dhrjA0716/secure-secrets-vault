@@ -97,6 +97,12 @@ app.post('/login', async function (req, res) {
 app.post('/register', async function (req, res) {
   try {
     const { email, password } = req.body;
+    
+      // Password validation
+    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+    if (!passwordRegex.test(password)) {
+      return res.status(400).send('Password must have at least 1 lowercase, 1 uppercase, 1 number, and be minimum 8 characters');
+    }
 
     // Hash password
     const hashedPassword = await bcrypt.hash(password, 10);
