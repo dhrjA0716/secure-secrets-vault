@@ -1,16 +1,13 @@
 const express = require('express');
 const bodyParser = require('body-parser');
 const encrypt = require('mongoose-encryption');
+const mongoose = require('mongoose'); 
 const cookieParser = require('cookie-parser');
 const bcrypt = require('bcrypt');
 
 const ejs = require('ejs');
 
 var app = express();
-
-mongoose.connect(process.env.MONGO_URI)
-  .then(() => console.log(" MongoDB connected"))
-  .catch(err => console.error(" MongoDB connection error:", err));
 
 app.set('view engine', 'ejs');
 app.use(express.urlencoded({ extended: true }));
